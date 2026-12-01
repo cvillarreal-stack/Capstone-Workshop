@@ -11,6 +11,24 @@
   --shadow: 0 8px 24px rgba(30, 41, 59, 0.08);
 }
 
+body[data-vibe="workshop"] {
+  --bg: #f6f8fb;
+  --surface-warm: #e8eef7;
+  --coral: #2563eb;
+  --coral-dark: #1d4ed8;
+  --marigold: #0ea5e9;
+  --border: #cbd5e1;
+}
+
+body[data-vibe="campfire"] {
+  --bg: #fff9f2;
+  --surface-warm: #ffedd5;
+  --coral: #c2410c;
+  --coral-dark: #9a3412;
+  --marigold: #ea580c;
+  --border: #fed7aa;
+}
+
 *,
 *::before,
 *::after {
@@ -131,14 +149,15 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
-/* Warm welcome card on index.html */
+/* Warm overview & vibe cards */
 main > p:first-of-type {
   font-size: 1.12rem;
   color: var(--muted);
   max-width: 65ch;
 }
 
-section[aria-labelledby="focus-heading"] {
+section[aria-labelledby="focus-heading"],
+section[aria-labelledby="vibe-heading"] {
   background-color: var(--surface-warm);
   border: 2px solid var(--border);
   border-radius: 18px;
@@ -147,11 +166,12 @@ section[aria-labelledby="focus-heading"] {
   box-shadow: var(--shadow);
 }
 
-section[aria-labelledby="focus-heading"] h2 {
+section[aria-labelledby="focus-heading"] h2,
+section[aria-labelledby="vibe-heading"] h2 {
   margin-top: 0;
 }
 
-/* Interactive filter buttons on projects.html */
+/* Buttons (filter controls & vibe toggle) */
 [role="group"] {
   display: flex;
   flex-wrap: wrap;
@@ -159,7 +179,8 @@ section[aria-labelledby="focus-heading"] h2 {
   margin-bottom: 0.75rem;
 }
 
-button[data-filter] {
+button[data-filter],
+#vibe-toggle {
   appearance: none;
   background-color: var(--surface);
   color: var(--ink);
@@ -173,13 +194,15 @@ button[data-filter] {
   transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-button[data-filter]:hover {
+button[data-filter]:hover,
+#vibe-toggle:hover {
   transform: translateY(-2px);
   border-color: var(--coral);
   background-color: var(--surface-warm);
 }
 
-button[data-filter]:active {
+button[data-filter]:active,
+#vibe-toggle:active {
   transform: translateY(1px);
 }
 
@@ -190,10 +213,13 @@ button[data-filter][aria-pressed="true"] {
   box-shadow: 0 3px 0 var(--coral-dark);
 }
 
-#filter-status {
+#filter-status,
+#vibe-status {
   color: var(--muted);
   font-size: 0.95rem;
   font-weight: 500;
+  margin-top: 0.65rem;
+  margin-bottom: 0;
 }
 
 /* Card grids (mobile-first single column) */
@@ -275,6 +301,7 @@ article p:last-child {
 
   article:hover,
   button[data-filter]:hover,
+  #vibe-toggle:hover,
   nav a:hover {
     transform: none;
   }
