@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Category filter on projects.html
+  // 1. Quest discipline filter on projects.html
   const buttons = document.querySelectorAll("[data-filter]");
   const cards = document.querySelectorAll("[data-category]");
   const status = document.getElementById("filter-status");
@@ -24,33 +24,33 @@ document.addEventListener("DOMContentLoaded", () => {
           const label = btn.textContent.trim();
           status.textContent =
             filter === "all"
-              ? `Showing all ${visibleCount} projects.`
-              : `Showing ${visibleCount} ${label} project(s).`;
+              ? `Showing all ${visibleCount} quests.`
+              : `Showing ${visibleCount} in ${label}.`;
         }
       });
     });
   }
 
-  // 2. Mood / Vibe switcher on index.html
+  // 2. Realm atmosphere switcher on index.html
   const vibeBtn = document.getElementById("vibe-toggle");
   const vibeStatus = document.getElementById("vibe-status");
 
   if (vibeBtn) {
     const vibes = [
       {
-        key: "sunny",
-        buttonText: "Switch Vibe: Sunny Draft",
-        statusText: "Current vibe: Sunny Draft — warm cream and coral energy."
+        key: "tavern",
+        buttonText: "Atmosphere: Hearth & Parchment",
+        statusText: "Current atmosphere: Hearth and Parchment — warm candlelight and aged vellum."
       },
       {
-        key: "workshop",
-        buttonText: "Switch Vibe: Workshop Mode",
-        statusText: "Current vibe: Workshop Mode — crisp blueprint blue for peer review."
+        key: "arcane",
+        buttonText: "Atmosphere: Astral Sanctum",
+        statusText: "Current atmosphere: Astral Sanctum — indigo spellbook tones for peer review."
       },
       {
-        key: "campfire",
-        buttonText: "Switch Vibe: Campfire Glow",
-        statusText: "Current vibe: Campfire Glow — cozy amber and burnt orange."
+        key: "emerald",
+        buttonText: "Atmosphere: Sylvan Grove",
+        statusText: "Current atmosphere: Sylvan Grove — ranger moss and forest calm."
       }
     ];
 
