@@ -1,32 +1,32 @@
 :root {
-  --bg: #fffdf8;
-  --surface: #ffffff;
-  --surface-warm: #fff4e6;
-  --ink: #1e293b;
-  --muted: #475569;
-  --coral: #d94e3a;
-  --coral-dark: #b53b29;
-  --marigold: #f59e0b;
-  --border: #e6dccb;
-  --shadow: 0 8px 24px rgba(30, 41, 59, 0.08);
+  --bg: #fbf5e6;
+  --surface: #fffdf8;
+  --surface-warm: #f3e6c8;
+  --ink: #241914;
+  --muted: #574338;
+  --crimson: #9e2a2b;
+  --crimson-dark: #781c1d;
+  --gold: #c88a1e;
+  --border: #d9c59e;
+  --shadow: 0 8px 22px rgba(36, 25, 20, 0.09);
 }
 
-body[data-vibe="workshop"] {
-  --bg: #f6f8fb;
-  --surface-warm: #e8eef7;
-  --coral: #2563eb;
-  --coral-dark: #1d4ed8;
-  --marigold: #0ea5e9;
-  --border: #cbd5e1;
+body[data-vibe="arcane"] {
+  --bg: #f3f5fb;
+  --surface-warm: #e2e8f8;
+  --crimson: #3b4cca;
+  --crimson-dark: #283593;
+  --gold: #6d5dfc;
+  --border: #c5d0eb;
 }
 
-body[data-vibe="campfire"] {
-  --bg: #fff9f2;
-  --surface-warm: #ffedd5;
-  --coral: #c2410c;
-  --coral-dark: #9a3412;
-  --marigold: #ea580c;
-  --border: #fed7aa;
+body[data-vibe="emerald"] {
+  --bg: #f2f8f5;
+  --surface-warm: #dff0e8;
+  --crimson: #1f6f54;
+  --crimson-dark: #14523d;
+  --gold: #2e8b57;
+  --border: #b9dac9;
 }
 
 *,
@@ -40,8 +40,8 @@ body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   line-height: 1.65;
   background-color: var(--bg);
-  background-image: radial-gradient(circle at top right, rgba(245, 158, 11, 0.14), transparent 42%),
-                    radial-gradient(circle at bottom left, rgba(217, 78, 58, 0.09), transparent 45%);
+  background-image: radial-gradient(circle at top right, rgba(200, 138, 30, 0.14), transparent 42%),
+                    radial-gradient(circle at bottom left, rgba(158, 42, 43, 0.08), transparent 45%);
   color: var(--ink);
   min-height: 100vh;
 }
@@ -68,7 +68,7 @@ footer {
   font-size: 0.95rem;
 }
 
-/* Friendly pill navigation */
+/* Tavern pill navigation */
 nav {
   display: flex;
   flex-wrap: wrap;
@@ -92,12 +92,12 @@ nav a {
 
 nav a:hover {
   background-color: var(--surface-warm);
-  color: var(--coral-dark);
+  color: var(--crimson-dark);
   transform: translateY(-1px);
 }
 
 nav a[aria-current="page"] {
-  background-color: var(--coral);
+  background-color: var(--crimson);
   color: #ffffff;
 }
 
@@ -120,7 +120,7 @@ h2 {
   margin-top: 2.25rem;
   margin-bottom: 0.85rem;
   display: inline-block;
-  border-bottom: 4px solid var(--marigold);
+  border-bottom: 4px solid var(--gold);
   padding-bottom: 0.15rem;
 }
 
@@ -135,12 +135,12 @@ p {
 }
 
 a {
-  color: var(--coral-dark);
+  color: var(--crimson-dark);
   font-weight: 600;
 }
 
 a:hover {
-  color: var(--coral);
+  color: var(--crimson);
 }
 
 a:focus-visible,
@@ -149,7 +149,14 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
-/* Warm overview & vibe cards */
+code {
+  background-color: var(--surface-warm);
+  padding: 0.12rem 0.35rem;
+  border-radius: 5px;
+  font-size: 0.92em;
+}
+
+/* Campaign & atmosphere cards */
 main > p:first-of-type {
   font-size: 1.12rem;
   color: var(--muted);
@@ -160,7 +167,7 @@ section[aria-labelledby="focus-heading"],
 section[aria-labelledby="vibe-heading"] {
   background-color: var(--surface-warm);
   border: 2px solid var(--border);
-  border-radius: 18px;
+  border-radius: 16px;
   padding: 1.5rem;
   margin-top: 1.25rem;
   box-shadow: var(--shadow);
@@ -171,7 +178,7 @@ section[aria-labelledby="vibe-heading"] h2 {
   margin-top: 0;
 }
 
-/* Buttons (filter controls & vibe toggle) */
+/* Quest filter & atmosphere controls */
 [role="group"] {
   display: flex;
   flex-wrap: wrap;
@@ -197,7 +204,7 @@ button[data-filter],
 button[data-filter]:hover,
 #vibe-toggle:hover {
   transform: translateY(-2px);
-  border-color: var(--coral);
+  border-color: var(--crimson);
   background-color: var(--surface-warm);
 }
 
@@ -207,10 +214,10 @@ button[data-filter]:active,
 }
 
 button[data-filter][aria-pressed="true"] {
-  background-color: var(--coral);
+  background-color: var(--crimson);
   color: #ffffff;
-  border-color: var(--coral-dark);
-  box-shadow: 0 3px 0 var(--coral-dark);
+  border-color: var(--crimson-dark);
+  box-shadow: 0 3px 0 var(--crimson-dark);
 }
 
 #filter-status,
@@ -222,7 +229,7 @@ button[data-filter][aria-pressed="true"] {
   margin-bottom: 0;
 }
 
-/* Card grids (mobile-first single column) */
+/* Quest & checklist grids (mobile-first single column) */
 section[aria-labelledby="highlights-heading"],
 section[aria-labelledby="project-list-heading"] {
   display: grid;
@@ -242,8 +249,8 @@ section[aria-labelledby="project-list-heading"] > h2 {
 article {
   background-color: var(--surface);
   border: 2px solid var(--border);
-  border-top: 5px solid var(--marigold);
-  border-radius: 16px;
+  border-top: 5px solid var(--gold);
+  border-radius: 14px;
   padding: 1.35rem;
   box-shadow: var(--shadow);
   display: flex;
@@ -253,12 +260,12 @@ article {
 }
 
 article:nth-of-type(even) {
-  border-top-color: var(--coral);
+  border-top-color: var(--crimson);
 }
 
 article:hover {
   transform: translateY(-4px);
-  box-shadow: 0 14px 28px rgba(30, 41, 59, 0.12);
+  box-shadow: 0 14px 28px rgba(36, 25, 20, 0.12);
 }
 
 article p:last-child {
@@ -276,7 +283,7 @@ article p:last-child {
   }
 
   h1 {
-    font-size: 2.45rem;
+    font-size: 2.4rem;
   }
 
   section[aria-labelledby="highlights-heading"],
