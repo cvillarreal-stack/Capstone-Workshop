@@ -144,7 +144,10 @@ a:hover {
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
@@ -176,6 +179,110 @@ section[aria-labelledby="vibe-heading"] {
 section[aria-labelledby="focus-heading"] h2,
 section[aria-labelledby="vibe-heading"] h2 {
   margin-top: 0;
+}
+
+/* About & contact sections */
+section[aria-labelledby="about-heading"],
+section[aria-labelledby="contact-heading"] {
+  background-color: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-top: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+section[aria-labelledby="about-heading"] h2,
+section[aria-labelledby="contact-heading"] h2 {
+  margin-top: 0;
+}
+
+/* Accessible guild dispatch form */
+#contact-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+label {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0.65rem 0.85rem;
+  font: inherit;
+  color: var(--ink);
+  background-color: var(--surface-warm);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+[aria-invalid="true"] {
+  border-color: var(--crimson-dark);
+  background-color: var(--surface);
+}
+
+.field-error {
+  color: var(--crimson-dark);
+  font-size: 0.92rem;
+  font-weight: 600;
+  min-height: 1.25em;
+}
+
+.status-region {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background-color: var(--surface-warm);
+  border-left: 4px solid var(--crimson-dark);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.status-region:empty {
+  display: none;
+}
+
+.btn-submit {
+  justify-self: start;
+  appearance: none;
+  background-color: var(--crimson);
+  color: #ffffff;
+  border: 2px solid var(--crimson-dark);
+  border-radius: 999px;
+  padding: 0.65rem 1.35rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--crimson-dark);
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-submit:hover {
+  background-color: var(--crimson-dark);
+  transform: translateY(-2px);
+}
+
+.btn-submit:active {
+  transform: translateY(1px);
 }
 
 /* Quest filter & atmosphere controls */
@@ -309,7 +416,8 @@ article p:last-child {
   article:hover,
   button[data-filter]:hover,
   #vibe-toggle:hover,
-  nav a:hover {
+  nav a:hover,
+  .btn-submit:hover {
     transform: none;
   }
 }
