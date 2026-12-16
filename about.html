@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About &amp; Contact | Guild Edition Portfolio</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">Tavern &amp; Guild</a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="about.html" aria-current="page">About &amp; Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section aria-labelledby="about-heading">
+      <h1 id="about-heading">About Cody Villarreal &amp; The Guild</h1>
+      <p>
+        I build responsive, keyboard-accessible web experiences that pair clear semantic structure
+        with expressive, theme-driven interfaces. My capstone portfolio centers on three core
+        areas—front-end architecture, interactive UI states, and accessible design—presented
+        through a tabletop guild lens.
+      </p>
+      <p>
+        Across my coursework in Web Development, I focus on testing layouts from 320px mobile
+        viewports to 1200px desktop screens, verifying color contrast against WCAG AA standards,
+        and writing progressive JavaScript that enhances usability without breaking keyboard navigation.
+      </p>
+    </section>
+
+    <section aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Send a Guild Dispatch</h2>
+      <p>
+        Have feedback on a project, a collaboration idea, or a question about my code? Send a
+        message below or connect via
+        <a href="https://github.com/cvillarreal-stack/Capstone-Workshop">GitHub</a>.
+      </p>
+
+      <div id="form-status" class="status-region" role="status" aria-live="polite"></div>
+
+      <form id="contact-form" action="#" method="post" novalidate>
+        <div class="form-field">
+          <label for="sender-name">Your Name</label>
+          <input
+            id="sender-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            required
+            aria-describedby="name-error"
+          />
+          <span id="name-error" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="sender-email">Email Address</label>
+          <input
+            id="sender-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            aria-describedby="email-error"
+          />
+          <span id="email-error" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="message-topic">Topic</label>
+          <select id="message-topic" name="topic">
+            <option value="portfolio-feedback">Portfolio &amp; Showcase Feedback</option>
+            <option value="project-collaboration">Project Collaboration</option>
+            <option value="general-inquiry">General Question</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="sender-message">Message</label>
+          <textarea
+            id="sender-message"
+            name="message"
+            rows="5"
+            required
+            aria-describedby="message-error"
+          ></textarea>
+          <span id="message-error" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <button type="submit" class="btn-submit">Send Dispatch</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Cody Villarreal &middot; Capstone Portfolio</p>
+    </div>
+  </footer>
+</body>
+</html>
